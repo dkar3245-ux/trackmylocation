@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track My Location</title>
+<style>
+body{background:#101827;color:white;font-family:Arial;text-align:center;padding:20px}
+.card{background:#1d2b42;padding:22px;border-radius:15px;max-width:450px;margin:30px auto}
+input,button{width:100%;padding:14px;margin:10px 0;border:0;border-radius:8px;box-sizing:border-box}
+button{background:#168bea;color:white;font-weight:bold}
+#result{margin:15px 0;color:#65e6a2}
+a{color:#65baff}
+</style>
+</head>
+<body>
+<h1>📍 Track My Location</h1>
+<div class="card">
+<h3>Location Request</h3>
+<input id="phone" type="tel" placeholder="+91 Mobile Number">
+<button onclick="sendSMS()">Send SMS Request</button>
+<hr>
+<h3>Share Your Own Location</h3>
+<button onclick="start()">Allow & Share Location</button>
+<div id="result">Waiting for permission...</div>
+</div>
+<script>
+function sendSMS(){
+ let p=document.getElementById('phone').value.trim();
+ if(!/^\+?[0-9]{10,15}$/.test(p)){
+ alert('Valid mobile number daalein');return;
+ }
+ let msg='Please open the location sharing website and voluntarily share your location.';
+ location.href='sms:'+p+'?body='+encodeURIComponent(msg);
+}
+function start(){
+ if(!navigator.geolocation){
+ document.getElementById('result').innerText='Location not supported';
+ return;
+ }
+ navigator.geolocation.getCurrentPosition(pos=>{
+ let lat=pos.coords.latitude;
+ let lon=pos.coords.longitude;
+ let link='https://maps.google.com/?q='+lat+','+lon;
+ document.getElementById('result').innerHTML=
+ 'Location detected!<br><a target="_blank" href="'+link+'">View your location on map</a>';
+ },()=>alert('Location permission allow karein'));
+}
+</script>
+</body>
+</html>
+
